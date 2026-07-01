@@ -1,6 +1,13 @@
-import { useState, useCallback, memo } from 'react'
+import { useState, useCallback, memo, lazy, Suspense } from 'react'
 import { Message } from '../types'
-import MarkdownRenderer from './MarkdownRenderer'
+
+// 语法高亮库体积较大（~500KB），懒加载以减小首屏 bundle
+const MarkdownRenderer = lazy(() => import('./MarkdownRenderer'))
+
+/** Markdown 加载期间的纯文本降级渲染 */
+function PlainText({ text }: { text: string }) {
+  return <p className="whitespace-pre-wrap break-words">{text}</p>
+}
 
 interface Props {
   message: Message
@@ -77,7 +84,9 @@ function ChatMessage({ message }: Props) {
           <p className="whitespace-pre-wrap break-words">{message.content}</p>
         ) : message.content ? (
           <>
-            <MarkdownRenderer content={message.content} />
+            <Suspense fallback={<PlainText text={message.content} />}>
+              <MarkdownRenderer content={message.content} />
+            </Suspense>
             {/* 复制按钮：hover / 移动端长按时显示 */}
             <button
               onClick={handleCopy}
