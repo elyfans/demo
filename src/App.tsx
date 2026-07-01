@@ -10,8 +10,9 @@ function loadHistory(): Message[] {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (raw) return JSON.parse(raw) as Message[]
   } catch {
-    return []
+    /* 数据损坏，降级返回空数组 */
   }
+  return []
 }
 
 function saveHistory(messages: Message[]) {
