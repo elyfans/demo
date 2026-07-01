@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create *)",
+      "Read(//c/Program Files/**)",
+      "Read(//e//**)",
+      "Read(//c/Users/elysia/**)"
+    ]
+  }
+}
